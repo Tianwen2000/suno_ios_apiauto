@@ -1,0 +1,5 @@
+case_id,title,username,password,expected_http_status,expected_success
+login_success,valid username and password,${config_username},${config_password},200,true
+login_wrong_password,wrong password,${config_username},wrong-password,200,false
+login_empty_username,empty username,,${config_password},200,false
+

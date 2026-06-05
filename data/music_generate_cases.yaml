@@ -1,0 +1,30 @@
+- case_id: music_generate_success
+  title: normal prompt
+  input:
+    prompt: "happy pop song for a short video"
+    vocal_gender: "male"
+    model: "chirp-v3-5"
+  expected:
+    http_status: 200
+    success: true
+
+- case_id: music_generate_empty_prompt
+  title: empty prompt
+  input:
+    prompt: ""
+    vocal_gender: "male"
+    model: "chirp-v3-5"
+  expected:
+    http_status: 200
+    success: false
+
+- case_id: music_generate_long_prompt
+  title: boundary long prompt
+  input:
+    prompt: "happy pop song happy pop song happy pop song happy pop song happy pop song happy pop song happy pop song happy pop song"
+    vocal_gender: "female"
+    model: "chirp-v3-5"
+  expected:
+    http_status: 200
+    success: true
+

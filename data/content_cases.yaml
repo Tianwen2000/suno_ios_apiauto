@@ -1,0 +1,43 @@
+- case_id: hot_categories
+  title: 查询热门分类
+  enabled: true
+  method: get_hot_categories
+  kwargs: {}
+  expected:
+    http_status: 200
+    success: true
+    data_required: true
+
+- case_id: hot_list_default
+  title: 查询热门列表
+  enabled: true
+  method: get_hot_list
+  kwargs: {}
+  expected:
+    http_status: 200
+    success: true
+    data_required: true
+
+- case_id: scene_topics
+  title: 查询场景主题
+  enabled: true
+  method: get_scene_topics
+  kwargs: {}
+  expected:
+    http_status: 200
+    success: true
+    data_required: true
+
+- case_id: creative_space_inspiration
+  title: 查询创意空间灵感
+  enabled: true
+  method: get_creative_space_inspiration
+  kwargs:
+    sort: rand
+    page: 1
+    rows: 10
+  expected:
+    http_status: 200
+    success: true
+    data_required: true
+

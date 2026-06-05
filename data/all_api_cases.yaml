@@ -1,0 +1,611 @@
+# 全接口数据驱动用例清单。
+# 说明：
+# - risk=readonly 的用例默认可执行。
+# - risk=generated/side_effect/upload/payment/external_message 仅作为风险标识，不再默认跳过。
+# - required_config 中的字段为空时会自动跳过，等拿到真实测试数据后直接在 config/config.yaml 填写。
+# - expected.msg_contains 表示断言响应 msg 包含指定内容。
+# - expected.msg_equals 表示断言响应 msg 完全等于指定内容，适合固定错误提示。
+
+- case_id: device_verify
+  title: 设备校验获取 JWT
+  module: 设备
+  api: device
+  method: verify_device
+  enabled: true
+  risk: readonly
+  expected:
+    result_type: dict
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: device_info
+  title: 查询设备信息
+  module: 设备
+  api: device
+  method: get_device_info
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: user_info
+  title: 查询用户信息
+  module: 用户
+  api: user
+  method: get_user_info
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: setting_info
+  title: 查询系统设置
+  module: 配置
+  api: setting
+  method: get_setting_info
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: content_hot_categories
+  title: 查询热门分类
+  module: 内容
+  api: content
+  method: get_hot_categories
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: content_hot_list
+  title: 查询热门列表
+  module: 内容
+  api: content
+  method: get_hot_list
+  enabled: true
+  risk: readonly
+  kwargs: {}
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: content_scene_topics
+  title: 查询场景主题
+  module: 内容
+  api: content
+  method: get_scene_topics
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: content_creative_space_inspiration
+  title: 查询创意空间灵感
+  module: 内容
+  api: content
+  method: get_creative_space_inspiration
+  enabled: true
+  risk: readonly
+  kwargs:
+    sort: rand
+    page: 1
+    rows: 10
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: recharge_list
+  title: 查询充值商品列表
+  module: 充值
+  api: recharge
+  method: get_recharge_list
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+    data_required: true
+
+- case_id: recharge_history
+  title: 查询充值历史
+  module: 充值
+  api: recharge
+  method: get_recharge_history
+  enabled: true
+  risk: readonly
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: promo_code
+  title: 查询商品优惠码
+  module: 优惠
+  api: promo
+  method: get_promo_code
+  enabled: true
+  risk: readonly
+  kwargs:
+    product_id: "${config:test_data.promo_product_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+    msg_contains: 促销
+
+- case_id: music_style
+  title: 获取音乐风格
+  module: 音乐
+  api: music
+  method: get_music_style
+  enabled: true
+  risk: readonly
+  kwargs:
+    tags: "pop,rock"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: music_get
+  title: 查询音乐详情
+  module: 音乐
+  api: music
+  method: get_music
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.music_id
+  kwargs:
+    ids: "${config:test_data.music_id}"
+    base64_output: false
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_info
+  title: 查询音乐信息
+  module: 音乐
+  api: music
+  method: get_music_info
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.music_id
+  kwargs:
+    ids: "${config:test_data.music_id}"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: lyrics_result
+  title: 查询歌词生成结果
+  module: 音乐
+  api: music
+  method: get_lyrics_result
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.lyrics_id
+  kwargs:
+    lyrics_id: "${config:test_data.lyrics_id}"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: stem_task
+  title: 查询声曲分离任务
+  module: 音乐
+  api: music
+  method: get_stem_task
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.stem_task_id
+  kwargs:
+    task_id: "${config:test_data.stem_task_id}"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: voice_separate_result
+  title: 查询人声分离结果
+  module: 音乐
+  api: music
+  method: get_voice_separate_result
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.voice_separate_id
+  kwargs:
+    ids: "${config:test_data.voice_separate_id}"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: voice_source_url
+  title: 获取人声分离源文件 URL
+  module: 音乐
+  api: music
+  method: get_voice_source_url
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.voice_source_id
+  kwargs:
+    source_id: "${config:test_data.voice_source_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: share_code
+  title: 获取分享码
+  module: 分享
+  api: share
+  method: get_share_code
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.share_item_id
+  kwargs:
+    share_type: cos-voice-separate
+    item_id: "${config:test_data.share_item_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: share_music_info
+  title: 查询分享页音乐信息
+  module: 分享
+  api: share
+  method: get_shared_music_info
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.share_code
+  kwargs:
+    code: "${config:test_data.share_code}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: suno_fetch_task
+  title: 拉取 Suno 任务
+  module: Suno
+  api: suno
+  method: fetch_task
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.suno_task_id
+  kwargs:
+    task_id: "${config:test_data.suno_task_id}"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: asset_media
+  title: 获取静态媒体资源
+  module: 静态资源
+  api: asset
+  method: get_asset_media
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.asset_media_type
+    - test_data.asset_filename
+  kwargs:
+    media_type: "${config:test_data.asset_media_type}"
+    filename: "${config:test_data.asset_filename}"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: music_generate
+  title: 灵感创作
+  module: 音乐
+  api: music
+  method: generate_music
+  enabled: true
+  risk: generated
+  kwargs:
+    prompt: "happy pop song for api automation"
+    vocal_gender: "male"
+    model: "chirp-v3-5"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_custom_generate
+  title: 高级创作
+  module: 音乐
+  api: music
+  method: custom_generate_music
+  enabled: true
+  risk: generated
+  kwargs:
+    prompt: "short electronic song for api automation"
+    tags: "electronic,pop"
+    title: "api automation custom song"
+    vocal_gender: "female"
+    mv: "chirp-v4"
+    topic_id: 1
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_lyrics_generate
+  title: 生成歌词
+  module: 音乐
+  api: music
+  method: generate_lyrics
+  enabled: true
+  risk: generated
+  kwargs:
+    prompt: "write a short hopeful pop lyric"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_task_update
+  title: 修改音乐任务信息
+  module: 音乐
+  api: music
+  method: update_music_task_info
+  enabled: true
+  risk: side_effect
+  required_config:
+    - test_data.music_task_id
+  kwargs:
+    task_id: "${config:test_data.music_task_id}"
+    title: "api automation updated title"
+    lyric: "api automation lyric"
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_task_mp4
+  title: 生成音乐任务 MP4
+  module: 音乐
+  api: music
+  method: create_task_mp4
+  enabled: true
+  risk: generated
+  required_config:
+    - test_data.music_task_id
+  kwargs:
+    task_id: "${config:test_data.music_task_id}"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: music_upload_audio_by_url
+  title: 通过 URL 导入音频
+  module: 音乐
+  api: music
+  method: upload_audio_by_url
+  enabled: true
+  risk: upload
+  required_config:
+    - test_data.audio_url
+  kwargs:
+    url: "${config:test_data.audio_url}"
+    timeout: 60
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: music_upload_audio_info
+  title: 查询 URL 导入音频信息
+  module: 音乐
+  api: music
+  method: get_upload_audio_info
+  enabled: true
+  risk: readonly
+  required_config:
+    - test_data.upload_audio_id
+  kwargs:
+    upload_id: "${config:test_data.upload_audio_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: music_create_stem
+  title: 创建声曲分离任务
+  module: 音乐
+  api: music
+  method: create_stem
+  enabled: true
+  risk: generated
+  required_config:
+    - test_data.music_id
+  kwargs:
+    music_id: "${config:test_data.music_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: music_create_stem_all
+  title: 创建全轨声曲分离任务
+  module: 音乐
+  api: music
+  method: create_stem_all
+  enabled: true
+  risk: generated
+  required_config:
+    - test_data.music_id
+  kwargs:
+    music_id: "${config:test_data.music_id}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: music_voice_separate_job
+  title: 创建人声分离任务
+  module: 音乐
+  api: music
+  method: create_voice_separate_job
+  enabled: true
+  risk: generated
+  required_config:
+    - test_data.voice_separate_path
+  kwargs:
+    path: "${config:test_data.voice_separate_path}"
+    title: "${config:test_data.voice_separate_title}"
+    duration: "${config:test_data.voice_separate_duration}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: feedback_send
+  title: 提交意见反馈
+  module: 反馈
+  api: feedback
+  method: send_feedback
+  enabled: true
+  risk: side_effect
+  kwargs:
+    content: "api automation feedback"
+    contact: "api-auto@example.com"
+    images: []
+  expected:
+    http_status: [200]
+    success: true
+    msg_contains: success
+
+- case_id: device_gift
+  title: 提交设备奖励
+  module: 设备
+  api: device
+  method: send_device_gift
+  enabled: true
+  risk: side_effect
+  required_config:
+    - test_data.device_gift_type
+    - test_data.device_gift_value
+  kwargs:
+    gift_type: "${config:test_data.device_gift_type}"
+    value: "${config:test_data.device_gift_value}"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: upload_audit
+  title: 上传审核文件
+  module: 上传
+  api: upload
+  method: upload_audit
+  enabled: true
+  risk: upload
+  kwargs:
+    file_path: "${tmp_image_file}"
+    filename: "api_auto_upload.jpg"
+    content_type: "image/jpeg"
+    data:
+      type: "user_audio"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: upload_send
+  title: 上传反馈文件
+  module: 上传
+  api: upload
+  method: upload_send
+  enabled: true
+  risk: upload
+  kwargs:
+    file_path: "${tmp_image_file}"
+    filename: "api_auto_upload.jpg"
+    content_type: "image/jpeg"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: upload_voice_separate_input
+  title: 上传人声分离输入文件
+  module: 上传
+  api: upload
+  method: upload_voice_separate_input
+  enabled: true
+  risk: upload
+  kwargs:
+    file_path: "${tmp_mp3_file}"
+    filename: "api_auto_voice_input.mp3"
+    content_type: "audio/mpeg"
+  expected:
+    http_status: [200]
+    contains_keys: [msg, data, code, show]
+
+- case_id: notification_send_token_message
+  title: 发送 token 消息
+  module: 通知
+  api: notification
+  method: send_token_message
+  enabled: true
+  risk: external_message
+  required_config:
+    - test_data.notification_chat_id
+  kwargs:
+    chat_id: "${config:test_data.notification_chat_id}"
+    text: "api automation notification"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: recharge_pay_verify
+  title: 支付校验
+  module: 充值
+  api: recharge
+  method: verify_pay
+  enabled: true
+  risk: payment
+  required_config:
+    - test_data.pay_verify_payload
+  kwargs:
+    payload: "${config:test_data.pay_verify_payload}"
+  expected:
+    http_status: [200, 404]
+    json: false
+
+- case_id: suno_submit_lyrics
+  title: Suno 提交歌词
+  module: Suno
+  api: suno
+  method: submit_lyrics
+  enabled: true
+  risk: generated
+  kwargs:
+    prompt: "write a short lyric for api automation"
+  expected:
+    http_status: [200, 404]
+    json: false

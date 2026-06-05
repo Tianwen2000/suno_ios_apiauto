@@ -1,0 +1,115 @@
+# 默认运行环境：不传 --env 时使用这里的 env。
+default_env: test
+
+# 多环境配置：按 test、pre、prod 分别维护 base_url 和公共请求配置。
+envs:
+  # 测试环境配置。
+  test:
+    # 后端测试环境 base_url，所有 API path 都会拼接到这个地址后面。
+    base_url: "http://fanzhou.hotshd.com:8080"
+    # 单个 API request 的 timeout，单位：秒。
+    timeout: 15
+    # 测试环境当前是 http 地址，所以关闭 SSL verify。
+    verify_ssl: false
+    # 所有 API 默认携带的公共 headers，没有就写成 {}。
+    default_headers:
+      X-Env-Flags: "gray"
+
+  # 预发环境配置，接入真实地址后替换 base_url。
+  pre:
+    base_url: "https://pre.example.com"
+    timeout: 15
+    verify_ssl: true
+    default_headers: {}
+
+  # 生产环境配置，建议只跑只读 API 或专门允许的线上巡检 API。
+  prod:
+    base_url: "https://api.example.com"
+    timeout: 15
+    verify_ssl: true
+    default_headers: {}
+
+# auth 配置：当前项目默认使用 device_verify 获取 JWT。
+auth:
+  # device_verify：当前 Suno app 的主流程，通过设备校验 API 获取 JWT。
+  # password_login：预留给普通 username/password login API 使用。
+  # token：已有 JWT 时可以直接注入，适合从旧脚本或调试过程临时使用。
+  mode: "device_verify"
+  # 已有 JWT 时直接填这里；没有就留空，框架会按 device_verify 流程自动获取。
+  token: "${SUNO_JWT_TOKEN:}"
+  # password_login 模式预留字段，device_verify 模式下不会使用。
+  username: "${SUNO_USERNAME:}"
+  password: "${SUNO_PASSWORD:}"
+
+# device 配置：device_verify 和签名 headers 会用到这些字段。
+device:
+  # 设备唯一标识；运行真实 API 前需要填写。
+  udid: "${SUNO_UDID:}"
+  # client version，对应 header：Client-Version。
+  version: "${SUNO_CLIENT_VERSION:1.7.3}"
+  # 设备系统版本，device_verify API 会使用。
+  platform: "${SUNO_PLATFORM:18.0}"
+  # 设备型号，device_verify API 会使用。
+  model: "${SUNO_MODEL:iPhone16,1}"
+  # original transaction id；不验证订阅态时可以留空。
+  original_transaction_id: "${SUNO_ORIGINAL_TRANSACTION_ID:}"
+
+# security 配置：运行真实 API 前直接在这里填写。
+security:
+  # HMAC secret，用于生成 Client-Signature。
+  hmac_secret: "${SUNO_HMAC_SECRET:}"
+  # AES secret，用于 device_verify、pay verify 等加密 API。
+  aes_secret: "${SUNO_AES_SECRET:}"
+
+# assertions 配置：不同项目成功 business code 可能不同，统一放在这里维护。
+assertions:
+  # response body 里的 business code 字段名。
+  business_code_field: "code"
+  # 认为 API business success 的 code 列表。
+  success_codes: [0, 1, 200]
+
+# test_data 配置：全接口用例需要的业务 ID、文件名、外部资源和默认请求体统一放这里。
+# 下面默认值来自隔壁接口文档、原始接口脚本和历史可用响应，方便全接口默认执行。
+test_data:
+  # 音乐相关查询或任务类接口使用的 music id。
+  music_id: ""
+  # 音乐任务相关接口使用的 task id。
+  music_task_id: ""
+  # Suno fetch 接口使用的 task id，文档示例为 UUID。
+  suno_task_id: ""
+  # 歌词生成结果查询接口使用的 lyrics id。
+  lyrics_id: ""
+  # 通过 URL 上传音频后，GET /api/music/upload_audio 查询使用的 id。
+  upload_audio_id: ""
+  # 声曲分离任务查询接口使用的 stem task id。
+  stem_task_id: ""
+  # 人声分离结果查询接口使用的 voice separate id。
+  voice_separate_id: ""
+  # 人声分离源文件 URL 查询接口使用的 source id。
+  voice_source_id: ""
+  # 分享接口使用的 item id，一般为 music id 或 task id。
+  share_item_id: ""
+  # 分享页详情接口使用的 share code。
+  share_code: ""
+  # 通过 URL 上传音频接口使用的音频 URL。
+  audio_url: ""
+  # 创建人声分离任务时使用的后端文件 path。
+  voice_separate_path: ""
+  # 创建人声分离任务时使用的标题。
+  voice_separate_title: "auto_voice_separate"
+  # 创建人声分离任务时使用的音频时长，单位秒。
+  voice_separate_duration: 30
+  # 静态资源访问接口使用的资源类型。
+  asset_media_type: "audio"
+  # 静态资源访问接口使用的文件名。
+  asset_filename: ""
+  # 优惠码接口使用的商品 ID。
+  promo_product_id: "week_vip_sub"
+  # 设备奖励接口使用的奖励类型。
+  device_gift_type: "score"
+  # 设备奖励接口使用的奖励值。
+  device_gift_value: "agree"
+  # 通知发送接口使用的 chat id。
+  notification_chat_id: ""
+  # 支付校验接口 payload；没有真实测试凭证时保持空字典。
+  pay_verify_payload: {}

@@ -1,0 +1,7 @@
+create:
+  name: "auto_resource"
+  description: "created by api automation"
+update:
+  name: "auto_resource_updated"
+  description: "updated by api automation"
+
